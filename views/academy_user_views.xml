@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    
+    <record id="academy_user_view_tree" model="ir.ui.view">
+        <field name="name">academy.user.list</field>
+        <field name="model">academy.user</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    
+    <record id="academy_user_view_form" model="ir.ui.view">
+        <field name="name">academy.user.form</field>
+        <field name="model">academy.user</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field
+                                name="name"
+                                required="1"
+                                placeholder="Name"
+                            />
+                        </h1>
+                    </div>
+
+                    <field
+                        name="image_1920"
+                        widget="image"
+                        class="m-0"
+                        options="{'size': [128, 158], 'zoom': True, 'preview_image': 'avatar_128', 'img_class': 'border rounded h-100 object-fit-contain'}"
+                    />
+
+                    <group>
+                        <group>
+                            <label for="street" string="Address"/>
+
+                            <div class="o_address_format">
+                                <field
+                                    name="street"
+                                    class="o_address_street"
+                                    placeholder="Street..."
+                                />
+                                <field
+                                    name="street2"
+                                    class="o_address_street"
+                                    placeholder="Street 2..."
+                                />
+                                <field
+                                    name="city"
+                                    class="o_address_city"
+                                    placeholder="City"
+                                />
+                                <field
+                                    name="state_id"
+                                    class="o_address_state"
+                                    placeholder="State"
+                                    options="{'no_open': True}"
+                                />
+                                <field
+                                    name="zip"
+                                    class="o_address_zip"
+                                    placeholder="ZIP"
+                                />
+                                <field
+                                    name="country_id"
+                                    class="o_address_country"
+                                    placeholder="Country"
+                                    options="{'no_open': True, 'no_create': True}"
+                                />
+                            </div>
+
+                            <field name="phone" widget="phone"/>
+                            <field
+                                name="email"
+                                widget="email"
+                                context="{'gravatar_image': True}"
+                            />
+                        </group>
+
+                        <group>
+                            <field name="active"/>
+                            <field name="type"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="academy_user_action" model="ir.actions.act_window">
+        <field name="name">Users</field>
+        <field name="res_model">academy.user</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

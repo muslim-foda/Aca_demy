@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem
+        id="academy_menu_root"
+        name="Academy"
+    />
+
+    <menuitem
+        id="academy_user_menu"
+        name="Users"
+        parent="academy_menu_root"
+        action="academy_user_action"
+    />
+
+</odoo>
