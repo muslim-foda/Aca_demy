@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="academy_user_view_list" model="ir.ui.view">
+        <field name="name">academy.user.list</field>
+        <field name="model">academy.user</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="academy_user_view_form" model="ir.ui.view">
+        <field name="name">academy.user.form</field>
+        <field name="model">academy.user</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="d-flex flex-column flex-sm-row align-items-center">
+                        <div class="o_employee_avatar ms-2 p-0">
+                            <field
+                                name="image_1920"
+                                widget="image"
+                                class="m-0"
+                                options="{
+                                    'size': [128, 158],
+                                    'zoom': True,
+                                    'preview_image': 'avatar_128',
+                                    'img_class': 'border rounded h-100 object-fit-contain'
+                                }"
+                            />
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-7 col-lg-8 px-4">
+                            <div class="oe_title mw-100 ps-0 pe-sm-2">
+                                <h1 class="d-flex flex-row align-items-center">
+                                    <field
+                                        name="name"
+                                        placeholder="student Name"
+                                        required="1"
+                                        style="font-size: min(4vw, 2.6rem);"
+                                    />
+                                </h1>
+                                <h5 class="d-flex align-items-baseline mb-0">
+                                    <i class="fa fa-envelope fa-fw me-1 text-primary" title="Work Email"/>
+                                    <field
+                                        name="email"
+                                        string="student Email"
+                                        widget="email"
+                                        placeholder="e.g. johndoe@example.com"
+                                        class="w-100 w-sm-75"
+                                    />
+                                </h5>
+                                <h5 class="d-flex align-items-baseline mb-0">
+                                    <i class="fa fa-phone fa-fw me-1 text-primary" title="Work Phone"/>
+                                    <field
+                                        name="phone"
+                                        string="Work Phone"
+                                        widget="phone"
+                                        placeholder="student Phone"
+                                        class="w-100 w-sm-75"
+                                    />
+                                </h5>
+                                      <h5>
+                                        <i class="fa fa-tags fa-fw me-1 text-primary" title="Tags"/>
+                                        <field 
+                                            name="category_ids"
+                                            widget="many2many_tags"
+                                            options="{'color_field': 'color', 'no_create_edit': True}"
+                                            placeholder="e.g. Founder, Motorized, Building B, ..."
+                                            />
+                                    </h5>
+                                    <h5 class="d-flex align-items-baseline mb-0" invisible="not id">
+                                     <i class="fa fa-id-card fa-fw me-1 text-primary" title="Student Code"/>
+                                     <field
+                                         name="student_code"
+                                         readonly="1"
+                                         class="w-100 w-sm-75"
+                                       />
+                                   </h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group>
+                            <label for="street" string="Address"/>
+                            <div class="o_address_format">
+                                <field
+                                    name="street"
+                                    class="o_address_street"
+                                    placeholder="Street..."
+                                />
+                                <field
+                                    name="street2"
+                                    class="o_address_street"
+                                    placeholder="Street 2..."
+                                />
+                                <field
+                                    name="city"
+                                    class="o_address_city"
+                                    placeholder="City"
+                                />
+                                <field
+                                    name="state_id"
+                                    class="o_address_state"
+                                    placeholder="State"
+                                    options="{'no_open': True}"
+                                />
+                                <field
+                                    name="zip"
+                                    class="o_address_zip"
+                                    placeholder="ZIP"
+                                />
+                                <field
+                                    name="country_id"
+                                    class="o_address_country"
+                                    placeholder="Country"
+                                    options="{'no_open': True, 'no_create': True}"
+                                />
+                            </div>
+                        </group>
+
+                        <group>
+                            <field name="active"/>
+                            <field name="type"/>
+                        </group>
+                    </group>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="academy_user_action" model="ir.actions.act_window">
+        <field name="name">Users</field>
+        <field name="res_model">academy.user</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
