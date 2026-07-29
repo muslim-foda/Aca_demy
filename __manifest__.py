@@ -8,10 +8,11 @@
     "category": "",
     "website": "",
     "license": "AGPL-3",
-    "depends": ["base","mail"],
+    "depends": ["base", "mail"],
     "data": [
         "security/ir.model.access.csv",
-        "views/academy_user_views.xml",
+        "views/academy_student_views.xml",
+        "views/academy_enrollment_views.xml",
         "views/academy_menus.xml",
     ],
     "installable": True,

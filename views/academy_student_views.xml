@@ -1,23 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
 
-    <record id="academy_user_view_list" model="ir.ui.view">
-        <field name="name">academy.user.list</field>
-        <field name="model">academy.user</field>
+
+    <record id="academy_student_view_list" model="ir.ui.view">
+        <field name="name">academy.student.list</field>
+        <field name="model">academy.student</field>
         <field name="arch" type="xml">
             <list>
                 <field name="name"/>
-                <field name="active"/>
             </list>
         </field>
     </record>
 
-    <record id="academy_user_view_form" model="ir.ui.view">
-        <field name="name">academy.user.form</field>
-        <field name="model">academy.user</field>
+    <record id="academy_student_view_form" model="ir.ui.view">
+        <field name="name">academy.student.form</field>
+        <field name="model">academy.student</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                        <widget name="web_ribbon" title="Portal" bg_color="text-bg-success" invisible="not student_active"/>
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="d-flex flex-column flex-sm-row align-items-center">
                         <div class="o_employee_avatar ms-2 p-0">
                             <field
@@ -64,7 +66,7 @@
                                 </h5>
                                       <h5>
                                         <i class="fa fa-tags fa-fw me-1 text-primary" title="Tags"/>
-                                        <field 
+                                        <field
                                             name="category_ids"
                                             widget="many2many_tags"
                                             options="{'color_field': 'color', 'no_create_edit': True}"
@@ -75,6 +77,7 @@
                                      <i class="fa fa-id-card fa-fw me-1 text-primary" title="Student Code"/>
                                      <field
                                          name="student_code"
+                                         string="Student ID"
                                          readonly="1"
                                          class="w-100 w-sm-75"
                                        />
@@ -84,7 +87,7 @@
                     </div>
 
                     <group>
-                        <group>
+                         <group>
                             <label for="street" string="Address"/>
                             <div class="o_address_format">
                                 <field
@@ -121,23 +124,101 @@
                                 />
                             </div>
                         </group>
-
                         <group>
-                            <field name="active"/>
-                            <field name="type"/>
+                             <field name="birth_date"/>
+                             <field name="gender" widget="radio"/>
+                              <field name="student_active" invisible="1"/>
                         </group>
+
                     </group>
+                    <group>
+                     <group string="Father's Information">
+                        <field name="father_name" string="Name"/>
+                        <field name="father_phone" string="Mobile"/>
+                        <field name="father_occupation" string="Occupation"/>
+                    </group>
+                    <group string="Mother's Information">
+                        <field name="mother_name" string="Name"/>
+                        <field name="mother_phone" string="Mobile"/>
+                        <field name="mother_occupation" string="Occupation"/>
+                    </group>
+                    </group>
+                    <notebook>
+                    <page name="student_information" string="student">
+
+                    </page>
+                    </notebook>
                 </sheet>
 
                 <chatter/>
             </form>
         </field>
     </record>
+        <record id="academy_student_kanban" model="ir.ui.view">
+            <field name="name">academy.studentkanban</field>
+            <field name="model">academy.student</field>
+            <field name="priority">10</field>
+            <field name="arch" type="xml">
+                <kanban class="o_hr_employee_kanban" sample="1" duplicate="false">
+                    <field name="name"/>
+                    <field name="image_128" />
+                    <field name="company_id"/>
+                    <templates>
+                        <t t-name="card" class="flex-row">
+                            <aside class="o_kanban_aside_full">
+                                <t t-if="record.image_1024.raw_value">
+                                    <field name="image_1024" widget="background_image" options="{'zoom': true, 'zoom_delay': 1000, 'preview_image':'image_128'}" class="d-block position-relative"/>
+                                </t>
+                                <t t-elif="record.image_128.raw_value">
+                                    <field name="avatar_128" widget="background_image" options="{'zoom': true, 'zoom_delay': 1000}" class="d-block position-relative"/>
+                                </t>
+                                <div t-else="" class="d-flex align-items-center justify-content-center bg-100 bg-gradient">
+                                    <svg class="w-75 h-75 opacity-50" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                        <g fill="currentColor">
+                                            <path d="M 10 11 C 4.08 11 2 14 2 16 L 2 19 L 18 19 L 18 16 C 18 14 15.92 11 10 11 Z"/>
+                                            <circle cx="10" cy="5.5" r="4.5"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </aside>
+                             <div class="ribbon ribbon-top-right" invisible="not student_active">
+                                <span class="text-bg-success">Portal</span>
+                            </div>
+                            <main class="ms-2">
+                                <div>
+                                    <field class="fw-bold fs-5" name="name" placeholder="student Name"/>
+                                </div>
+                                 <div t-if="record.email.raw_value" class="text-truncate">
+                                    <i class="fa fa-envelope fa-fw me-1 text-primary" title="Work Email"/>
+                                    <field name="email"/>
+                                </div>
+                                <div t-if="record.phone.raw_value" class="text-truncate">
+                                    <i class="fa fa-phone fa-fw me-1 text-primary" title="Phone"/>
+                                    <field name="phone" />
+                                </div>
+                                 <div t-if="record.student_code.raw_value">
+                                    <i class="fa fa-id-card fa-fw me-1 text-primary" title="Student ID"/>
+                                    <field name="student_code" />
+                                </div>
+                            </main>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
 
-    <record id="academy_user_action" model="ir.actions.act_window">
-        <field name="name">Users</field>
-        <field name="res_model">academy.user</field>
-        <field name="view_mode">list,form</field>
+
+    <record id="academy_student_action" model="ir.actions.act_window">
+        <field name="name">students</field>
+        <field name="res_model">academy.student</field>
+        <field name="view_mode">list,form,kanban</field>
     </record>
+
+<record id="academy_student_action_kanban" model="ir.actions.act_window.view">
+    <field name="sequence" eval="10"/>
+    <field name="view_mode">kanban</field>
+    <field name="view_id" ref="academy_student_kanban"/>
+    <field name="act_window_id" ref="academy_student_action"/>
+</record>
 
 </odoo>

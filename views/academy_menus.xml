@@ -1,16 +1,19 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
 
-    <menuitem
-        id="academy_menu_root"
-        name="Academy"
-    />
+    <menuitem id="academy_menu_root" name="Academy" />
 
     <menuitem
-        id="academy_user_menu"
-        name="Users"
-        parent="academy_menu_root"
-        action="academy_user_action"
-    />
+    id="academy_student_menu"
+    name="students"
+    parent="academy_menu_root"
+    action="academy_student_action"
+  />
 
+     <menuitem
+    id="academy_enrollment_menu"
+    name="Enrollment"
+    parent="academy_menu_root"
+    action="academy_enrollment_action"
+  />
 </odoo>

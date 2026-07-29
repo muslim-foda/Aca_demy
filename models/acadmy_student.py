@@ -3,8 +3,8 @@ from odoo import fields, models
 
 
 
-class AcademyUser(models.Model):
-    _name = "academy.user"
+class AcademyStudent(models.Model):
+    _name = "academy.student"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _inherits = {
         "res.partner": "partner_id",
@@ -27,6 +27,25 @@ class AcademyUser(models.Model):
         copy=False,
         index=True,
     )
+    father_name = fields.Char(string="Father's Name")
+    father_phone = fields.Char(string="Father's Phone")
+    father_occupation = fields.Char(string="Father's Occupation")
+    student_active = fields.Boolean(
+    string="Portal Access",
+    default=False,
+    )
+    mother_name = fields.Char(string="Mother's Name")
+    mother_phone = fields.Char(string="Mother's Phone")
+    mother_occupation = fields.Char(string="Mother's Occupation")
+    birth_date = fields.Date(string="Date of Birth")
+    gender = fields.Selection(
+    [
+        ("male", "Male"),
+        ("female", "Female"),
+    ],
+    string="Gender",
+    )
+
     _sql_constraints = [
         (
             "student_code_unique",
@@ -48,8 +67,9 @@ class AcademyUser(models.Model):
                 return code
 
     def create(self, vals):
-      vals["student_code"] = self._generate_student_code()
-      return super().create(vals)
+        if not vals.get("student_code"):
+          vals["student_code"] = self._generate_student_code()
+          return super().create(vals)
 
 
 
