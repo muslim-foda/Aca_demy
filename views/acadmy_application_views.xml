@@ -1,0 +1,87 @@
+<odoo>
+
+
+<record id="academy_application_view_list" model="ir.ui.view">
+        <field name="name">academy.application.list</field>
+        <field name="model">academy.application</field>
+        <field name="arch" type="xml">
+            <list>
+            </list>
+        </field>
+    </record>
+
+
+
+
+    <record id="academy_application_view_form" model="ir.ui.view">
+        <field name="name">academy.application.form</field>
+        <field name="model">academy.application</field>
+        <field name="arch" type="xml">
+            <form>
+                <header invisible="id == False">
+                        <button 
+                        name="confirm_application"
+                         string="Confirm"
+                         type="object"
+                         class="oe_highlight"
+                         invisible="(state != 'new') or (id == False)"
+                         confirm="Are you sure you want to mark this application as confirm?"
+                         />   
+
+                        <!-- <field name="state" 
+                        widget="statusbar" 
+                        statusbar_visible="new,confirm,enroll"/> -->
+                    </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                         <button 
+                         name="get_student_id" 
+                         icon="fa-address-book" 
+                         type="object" 
+                         class="oe_stat_button"
+                         string="Student" 
+                         invisible="student_id == False"/>
+                        </div>
+                    
+   
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</odoo>

@@ -7,15 +7,37 @@
         <field name="model">academy.enrollment</field>
         <field name="arch" type="xml">
             <form>
+ <header>
+    <button name="confirm_enrollment" string="Start Now" type="object"
+            class="oe_highlight" invisible="state != 'draft'"
+            confirm="Are you sure you want to start this enrollment?"/>
 
-<button
-    name="confirm_enrollment"
-    string="Start Now"
-    type="object"
-    class="oe_highlight"
-    invisible="state != 'draft'"
-    confirm="Are you sure you want to start this enrollment?"/>
+    <button name="complete_enrollment" string="Complete" type="object"
+            class="oe_highlight" invisible="state != 'progress'"
+            confirm="Are you sure you want to complete this enrollment?"/>
+
+    <button name="cancel_enrollment" string="Cancel" type="object"
+            invisible="state != 'draft' or (id == False)"
+            confirm="Are you sure you want to cancel this enrollment?"/>
+
+    <button name="promote_enrollment" string="Promote Now" type="object"
+            class="oe_highlight" invisible="state != 'complete' or (id == False)"
+            context="{'default_name':'single'}"/>
+
+    <button name="terminate_enrollment" string="Terminate" type="object"
+            invisible="state != 'complete' or (id == False)"/>
+
+    <button name="reset_enrollment" string="Reset" type="object"
+            invisible="state not in ('progress','complete') or (id == False)"
+            confirm="Are you sure you want to reset this enrollment?"/>
+
+    <field name="state" widget="statusbar"
+           statusbar_visible="draft,progress,complete"
+           options="{'clickable': 1}"/>
+</header>
   </form>
+
+
   </field>
   </record>
 

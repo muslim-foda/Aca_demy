@@ -46,13 +46,10 @@ class AcademyStudent(models.Model):
     string="Gender",
     )
 
-    _sql_constraints = [
-        (
-            "student_code_unique",
-            "UNIQUE(student_code)",
-            "Student code must be unique!",
-        ),
-    ]
+    _student_code_unique = models.Constraint(
+    "unique(student_code)",
+    "Student code must be unique!",
+     )
 
     bio = fields.Text()
 

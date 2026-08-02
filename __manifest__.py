@@ -13,7 +13,11 @@
         "security/ir.model.access.csv",
         "views/academy_student_views.xml",
         "views/academy_enrollment_views.xml",
+        "views/acadmy_application_views.xml",
+        "views/acadmy_assignments_views.xml",
+        "views/res_config_setting_views.xml",
         "views/academy_menus.xml",
     ],
     "installable": True,
+    "application": True,
 }

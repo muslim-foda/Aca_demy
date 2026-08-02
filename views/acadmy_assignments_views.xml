@@ -1,0 +1,12 @@
+<odoo>
+
+
+
+
+
+        <record id="academy_assignments_action" model="ir.actions.act_window">
+        <field name="name">Assignments</field>
+        <field name="res_model">academy.assignments</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

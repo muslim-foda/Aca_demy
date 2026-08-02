@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
 
-    <menuitem id="academy_menu_root" name="Academy" />
+    <menuitem id="academy_menu_root"
+     name="Academy" 
+     web_icon="my_acadmy,static/description/icon.png"
+     />
 
     <menuitem
     id="academy_student_menu"
     name="students"
     parent="academy_menu_root"
+  />
+
+   <menuitem
+    id="academy_student_form"
+    name="students"
+    parent="academy_student_menu"
     action="academy_student_action"
   />
 
@@ -15,5 +24,28 @@
     name="Enrollment"
     parent="academy_menu_root"
     action="academy_enrollment_action"
+    sequence="0"
   />
+
+
+  <menuitem
+    id="academy_assignments_menu"
+    name="Assignments"
+    parent="academy_student_menu"
+    action="academy_enrollment_action"
+  />
+
+
+
+  <menuitem
+    id="hostel_setting_menu"
+    name="Settings"
+    parent="academy_menu_root"
+    action="hostel_config_settings_action"
+    sequence="50"
+    />
+
+
+
+
 </odoo>

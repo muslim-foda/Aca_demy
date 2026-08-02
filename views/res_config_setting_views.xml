@@ -1,0 +1,40 @@
+<odoo>
+
+<record id="academy_res_config_settings_view_form" model="ir.ui.view">
+    <field name="name">academy.res.config.settings.view.form</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//form" position="inside">
+            <app string="Academy" name="academy">
+                <block title="Academy Settings">
+                    <setting string="Student Approval">
+                        <field name="teacher_sequence_prefix"/>
+                    </setting>
+
+                    <setting string="Maximum Students">
+                        <field name="student_sequence_prefix"/>
+                    </setting>
+                </block>
+            </app>
+        </xpath>
+    </field>
+</record>
+
+
+
+
+
+<record id="hostel_config_settings_action" model="ir.actions.act_window">
+    <field name="name">Settings</field>
+    <field name="res_model">res.config.settings</field>
+    <field name="view_id" ref="academy_res_config_settings_view_form"/>
+    <field name="view_mode">form</field>
+   <field name="context">
+    {'module': 'academy'}
+</field>
+</record>
+
+
+
+</odoo>
